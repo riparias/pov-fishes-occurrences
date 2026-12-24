@@ -48,22 +48,22 @@ layers <- pov_client$getFeatureTypes(pretty = TRUE)
 print(layers)
 ```
 
-Request data from layer `Geodata_Oost_Vlaanderen:Waarnemingen_vissen_en_crustacea`:
+Request data from layer `Geodata_Oost_Vlaanderen:Waarnemingen_dieren_en_planten`:
 
 ```{r request}
 url <- httr::parse_url(wfs)
 url$query <- list(service = "wfs",
                   request = "GetFeature",
-                  typename = "Geodata_Oost_Vlaanderen:Waarnemingen_vissen_en_crustacea",
+                  typename = "Geodata_Oost_Vlaanderen:Waarnemingen_dieren_en_planten",
                   outputFormat = "CSV"
 )
 request <- httr::build_url(url)
 ```
 
-Download requested data as csv file and save them in `vissen_en_crustacea.csv`:
+Download requested data as csv file and save them in `waarnemingen_dieren_en_planten`:
 
 ```{r download_data}
-file_path <- here::here("data", "raw", "vissen_en_crustacea.csv")
+file_path <- here::here("data", "raw", "waarnemingen_dieren_en_planten")
 httr::GET(url = request, write_disk(file_path, overwrite = TRUE))
 ```
 
